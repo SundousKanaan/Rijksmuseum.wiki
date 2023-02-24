@@ -6,6 +6,13 @@
 
 *  prototype
 
+**Homepagina:** Een schilderijencarrousel op de achtergrond waarbij de pagina de volledige hoogte van 100vh inneemt en alle elementen in de header geplaatst zijn.
+
+**Zoekpagina:** de gebruiker kan zoeken naar verschillende waarden, waaronder objecttype en kunstenaarsnaam. 
+<br> Daarnaast is er een lijst beschikbaar van de top 10 objecten. Zodra de gebruiker begint te zoeken, verschijnen de zoekresultaten in een lijst en verplaatst de lijst met de top 10 objecten naar beneden.
+
+**Details page:** Er staat een foto van het object op de achtergrond met de bijbehorende data. De gebruiker kan op de foto klikken om de volledige foto te bekijken.
+
   Dark mode
 
 ![ Activity diagram](https://github.com/SundousKanaan/web-app-from-scratch-2223/blob/main/userstory/images/prototype-darkmode.png?raw=true)
