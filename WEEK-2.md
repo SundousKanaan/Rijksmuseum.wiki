@@ -27,6 +27,7 @@
 
 ![ flow schets](https://github.com/SundousKanaan/web-app-from-scratch-2223/blob/main/userstory/images/flow-schets.png?raw=true)
 
+***
 
 *  hi-fi versie
 
@@ -40,6 +41,9 @@
 ![ prototype-lightmode](https://github.com/SundousKanaan/web-app-from-scratch-2223/blob/main/userstory/images/prototype-lightmode.png?raw=true)
 
 
+***
+
+
 *  Sketch User Flow in a Wireflow
 
 ![ flow](https://github.com/SundousKanaan/web-app-from-scratch-2223/blob/main/userstory/images/flow.png?raw=true)
@@ -49,6 +53,23 @@
 Ik kon de algemene API-link ophalen en de directe data verkrijgen, maar ik was nog niet in staat om de link met variabelen correct op te halen.
  
 <br>Ik heb de data van de eerste 5 schilderijen opgehaald voor mijn header en de top 10 objecten opgehaald voor mijn top 10 carrousel. Vervolgens heb ik met behulp van JavaScript alle nodige HTML-elementen gemaakt.
+
+            async function fetchData(API_URL, API_KEY, id , type , artist , title, schilderij ) {
+
+                const res = await fetch(API_URL)
+                const data = await res.json()
+                TOP10(data)
+
+                const API_schilderijen_URL =
+                `https://www.rijksmuseum.nl/api/nl/collection?&key=${API_KEY}&ps=100&&type=schilderij`;
+                fetch(API_schilderijen_URL)
+                    .then(response => response.json())
+                    .then(data => {
+                        headerfotos(data);
+                    })
+                    .catch((err) => { console.error('Error:', err)});
+                return data
+            }
 
 ## 3. Add feedback to the User Interface and test
 
@@ -67,7 +88,7 @@ Schets 2: De naam van het museum verschijnt met daaronder een laadlijn.
 ![ loading-state-schets2](https://github.com/SundousKanaan/web-app-from-scratch-2223/blob/main/userstory/images/loading-state-schets2.png?raw=true)
 
 
-**error state:** 
+**Error state:** 
 
 Gewoon een symbole van een schilderij met de type error 
 
@@ -77,6 +98,27 @@ Gewoon een symbole van een schilderij met de type error
 
 ![ ui-states](https://github.com/SundousKanaan/web-app-from-scratch-2223/blob/main/userstory/images/ui-states.png?raw=true)
 
+**Loading:** Ik heb in het script.js bestand de loading-functie ( displayLoading() ) opgeroepen om te werken tijdens de gegevens fetchen.
 
-*  Promises chaining ?!
+**Error:**
+
+***
+
+*  Promises chaining 
+
+In de router heb ik een functie gemaakt met een routie erin. De routie controleert de URL wanneer er op een link op de pagina wordt geklikt en roept vervolgens de juiste functie op. Als de URL iets heeft na het hekje (#), dan controleert het welke functie aan dat deel is gekoppeld en activeert het.
+
+Hier heb ik de data van 1 kunstwerk gehaald volgens de objectNumber die in de href van de target <a> staat.
+
+            export async function onRouteChanged(data) {
+                routie({
+
+                    'object/:objectNumber': async function (objectNumber) {
+                        var item_details = get_details(objectNumber);
+                    }
+                })
+            }
+
+
+. 
 
