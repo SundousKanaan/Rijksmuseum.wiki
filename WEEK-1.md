@@ -5,6 +5,10 @@
 
 ### Mijn gekozen idee
 
+Ik hou van japan en haar cultuur, dus ik heb gekozen om mijn eigen popje maken en de japanse style gebruiken. Met spelen met CSS achtergrond heb ik alle animaties gemaakt, maar de popje zelf heb ik het op photoshop gemaakt.
+
+[Mijn Visitekaartje](https://sundouskanaan.github.io/web-app-from-scratch-2223/visitekaartje/index.html)
+
 ### HTML/CSS/JS Breakdown
 
 
