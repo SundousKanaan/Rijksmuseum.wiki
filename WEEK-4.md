@@ -101,7 +101,121 @@ Zo kreeg ik bijvoorbeeld het advies om Engelse termen te gebruiken in mijn code,
 
 __________________________________________
 
-## 4. Reflectie
+## 4. Een router issue
+
+Ik heb mijn objectgegevens in een 'article'-element gezet, maar toen ik probeerde om de 'terug'-knop te activeren, werkte mijn router niet om mijn hash-event uit te voeren.
+
+Object data invullen:
+
+            let article = document.querySelector('body>article');
+
+            export async function get_details(objectNumber) {
+
+                const obj_data = await fetchObjectDetails(objectNumber)
+
+                // console.log("done fetch obj data", obj_data.artObject)
+
+                let objDetails = obj_data.artObject;
+                let description = objDetails.description;
+                if (description === null) {
+                    description = "Er is momenteel geen beschrijving beschikbaar voor dit werk, informatie zal worden bijgewerkt zodra deze beschikbaar is.";
+                }
+
+                article.style.display = "grid";
+                // article.setAttribute(id, "test" `${objDetails.objectNumber}`);
+
+                article.innerHTML =
+                `
+                    <button></button>
+                    <img src="${objDetails.webImage.url}"
+                    alt="${objDetails.longTitle}">
+                    <a href="#object/">
+                        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <defs>
+                                    <style>
+                                        .cls-1 {
+                                            fill: none;
+                                            stroke: #ffffff;
+                                            stroke-linecap: round;
+                                            stroke-linejoin: round;
+                                            stroke-width: 2px;
+                                        }
+                                    </style>
+                                </defs>
+                                <title></title>
+                                <g id="chevron-bottom">
+                                    <line class="cls-1" x1="16" x2="7" y1="20.5" y2="11.5"></line>
+                                    <line class="cls-1" x1="25" x2="16" y1="11.5" y2="20.5"></line>
+                                </g>
+                        </g>
+                        </svg>
+                    </a>
+
+                    <section>
+                        <div>
+                            <h2>${obj_data.artObject.title}</h2>
+                            <p> Kunstenaar: ${obj_data.artObject.principalMaker}</p>
+                        </div>
+                        <h3>Description:</h3>
+                        <p>${description}</p>
+                    </section>
+            `
+
+                return article;
+
+            }
+
+Mijn roiuter:
+
+            'object/#object ': function (){
+            console.log('kaas')
+            let article = document.querySelector('body>article');
+            article.innerHTML='';
+            article.style.display = "none";
+        }
+
+Ik heb het nog een keer geprobeerd en het is gelukt om het te fixen!
+
+Stuk van mijn object data invullen:
+
+        article.innerHTML =
+        `
+           <a href="#object/zoeken_page"></a>
+            <a href="#object/open_image"></a>
+            <a href="#object/details_page"></a>
+            ...
+        `
+
+Mijn gefixt roiuter:
+
+        'object/open_image': function (){
+            article.classList.add('openimg');
+        }
+        ,
+        'object/details_page': function (){
+            article.classList.remove('openimg');
+        }
+        ,
+        'object/zoekbalk': function (){
+            header.style.display='none';
+        }
+        ,
+        'object/zoeken_page': function (){
+            article.innerHTML='';
+            article.style.display = "none";
+            main.style.padding='2em 1em 0 1em';
+
+            mainElementen.forEach(mainElement =>{
+                mainElement.style.display ='';
+            })
+        }
+
+__________________________________________
+
+## 5. Reflectie
 
 Ik was echt slecht met API en hoe ik met hun moet werken. Ik weet zeker dat ik ben nu beter, niet alles prima gegaan, maar toen ik mijn "getZoekenData(searchQuery)" gemaakt, was ik echt blij me, want ik moest in 1 function verschilende functions roepen en met hun verwerken.
 
