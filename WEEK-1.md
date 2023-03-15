@@ -13,7 +13,7 @@ Ik hou van japan en haar cultuur, dus ik heb gekozen om mijn eigen popje maken e
 
 ## 2. Squadpagina
 
-# Description
+### Description
 
 Een single-page website waarop ik de visitekaartjes van mijn team laat zien. Ik heb rekening gehouden met mogelijke toekomstige verbeteringen, zoals het alleen weergeven van kaarten als het team uit meer dan vijf personen bestaat.
 
